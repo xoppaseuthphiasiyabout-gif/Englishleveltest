@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>English Level Test 50 ข้อ</title>
 <style>
-  body {font-family: 'Noto Sans Lao', Arial; max-width: 800px; margin: 20px auto; padding: 20px; background: #f0f4f8;}
+  body {font-family: Arial; max-width: 800px; margin: 20px auto; padding: 20px; background: #f0f4f8;}
   h1 {color: #1a73e8; text-align: center;}
-  .q-box {background: white; padding: 15px; margin: 12px 0; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);}
-  label {display: block; margin: 5px 0; cursor: pointer;}
-  button {background: #1a73e8; color: white; padding: 14px 40px; border: none; border-radius: 8px; font-size: 18px; cursor: pointer; display: block; margin: 20px auto;}
+  .q-box {background: white; padding: 15px; margin: 12px 0; border-radius: 10px;}
+  label {display: block; margin: 5px 0;}
+  button {background: #1a73e8; color: white; padding: 14px 40px; border: none; border-radius: 8px; font-size: 18px; display: block; margin: 20px auto; cursor: pointer;}
   #result {font-size: 22px; font-weight: bold; text-align: center; margin-top: 20px; padding: 20px; background: #34a853; color: white; border-radius: 10px; display: none;}
 </style>
 </head>
@@ -62,4 +62,42 @@ const questions = [
 ["37. Synonym of 'achieve'", ["A. fail", "B. accomplish", "C. try", "D. start"], "B"],
 ["38. 'The data suggests that...' This is:", ["A. Fact", "B. Opinion", "C. Evidence", "D. Question"], "C"],
 ["39. Antonym of 'expand'", ["A. grow", "B. increase", "C. shrink", "D. build"], "C"],
-["40. 'By the time we arrived, they had left.' Tense
+["40. 'By the time we arrived, they had left.' Tense?", ["A. Past Simple", "B. Past Perfect", "C. Future", "D. Present"], "B"],
+["41. 'Cutting-edge technology' means:", ["A. Old", "B. Newest", "C. Cheap", "D. Broken"], "B"],
+["42. The purpose of the text is to ___", ["A. persuade", "B. inform", "C. entertain", "D. describe"], "B"],
+["43. 'It was a piece of cake' means:", ["A. Hard", "B. Easy", "C. Expensive", "D. Tasty"], "B"],
+["44. She couldn't ___ the pressure.", ["A. stand", "B. sit", "C. make", "D. take"], "A"],
+["45. The report was ___ by the manager.", ["A. written", "B. wrote", "C. writing", "D. write"], "A"],
+["46. We need to ___ our goals.", ["A. set", "B. sit", "C. put", "D. make"], "A"],
+["47. 'In conclusion' is used to:", ["A. Start", "B. Middle", "C. End", "D. Question"], "C"],
+["48. The results were ___ significant.", ["A. statistical", "B. statistically", "C. statistic", "D. statistics"], "B"],
+["49. He made a ___ decision.", ["A. quick", "B. quickly", "C. quicker", "D. quickest"], "A"],
+["50. This policy will ___ affect our business.", ["A. direct", "B. directly", "C. direction", "D. director"], "B"]
+];
+
+let form = document.getElementById("testForm");
+for(let i = 0; i < questions.length; i++){
+  let q = questions[i];
+  let html = '<div class="q-box"><p><b>' + q[0] + '</b></p>';
+  for(let j = 0; j < q[1].length; j++){
+    html += '<label><input type="radio" name="q' + i + '" value="' + q[1][j][0] + '"> ' + q[1][j] + '</label>';
+  }
+  html += '</div>';
+  form.innerHTML += html;
+}
+
+function checkResult() {
+  let score = 0;
+  for(let i = 0; i < questions.length; i++){
+    let ans = document.querySelector('input[name="q' + i + '"]:checked');
+    if(ans && ans.value === questions[i][2]) score++;
+  }
+  
+  let level = score <= 10 ? "A1 - Beginner" : score <= 20 ? "A2 - Elementary" : score <= 30 ? "B1 - Intermediate" : score <= 40 ? "B2 - Upper Intermediate" : "C1 - Advanced";
+  
+  document.getElementById("result").style.display = "block";
+  document.getElementById("result").innerHTML = "ຄະແນນຂອງເຈົ້າ: " + score + "/50 <br> ລະດັບ: " + level;
+}
+</script>
+</body>
+</html>
