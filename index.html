@@ -2,14 +2,15 @@
 <html lang="lo">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>English Level Test 50 ข้อ</title>
 <style>
-  body {font-family: "Noto Sans Lao", sans-serif; max-width: 700px; margin: 20px auto; padding: 20px; background: #f5f5f5;}
-  h1 {color: #2c3e50; text-align: center;}
-  .question {background: white; padding: 15px; margin: 10px 0; border-radius: 8px; box-shadow: 0 2px 4px #ccc;}
-  button {background: #3498db; color: white; padding: 12px 30px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;}
-  button:hover {background: #2980b9;}
-  #result {font-size: 20px; font-weight: bold; margin-top: 20px; padding: 20px; background: #2ecc71; color: white; border-radius: 8px;}
+  body {font-family: 'Noto Sans Lao', Arial; max-width: 800px; margin: 20px auto; padding: 20px; background: #f0f4f8;}
+  h1 {color: #1a73e8; text-align: center;}
+  .q-box {background: white; padding: 15px; margin: 12px 0; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);}
+  label {display: block; margin: 5px 0; cursor: pointer;}
+  button {background: #1a73e8; color: white; padding: 14px 40px; border: none; border-radius: 8px; font-size: 18px; cursor: pointer; display: block; margin: 20px auto;}
+  #result {font-size: 22px; font-weight: bold; text-align: center; margin-top: 20px; padding: 20px; background: #34a853; color: white; border-radius: 10px; display: none;}
 </style>
 </head>
 <body>
@@ -17,11 +18,7 @@
 <p style="text-align:center">ມາດຕະຖານ CEFR | ເລືອກ A B C D</p>
 
 <form id="testForm"></form>
-
-<div style="text-align:center">
-  <button type="button" onclick="checkResult()">ສົ່ງຄຳຕອບ</button>
-</div>
-
+<button type="button" onclick="checkResult()">ສົ່ງຄຳຕອບ</button>
 <div id="result"></div>
 
 <script>
@@ -31,37 +28,38 @@ const questions = [
 ["3. They ___ football yesterday.", ["A. play", "B. plays", "C. played", "D. playing"], "C"],
 ["4. ___ you like tea?", ["A. Do", "B. Are", "C. Is", "D. Have"], "A"],
 ["5. I have ___ brother.", ["A. a", "B. an", "C. the", "D. -"], "A"],
-// ... ກະເປີບຕໍ່ໃຫ້ຄົບ 50 ຂໍ້ ຈາກໂຄ້ດຂ້າງເທິງ ...
-["50. This policy will ___ affect our business.", ["A. direct", "B. directly", "C. direction", "D. director"], "B"],
-];
-
-const form = document.getElementById("testForm");
-questions.forEach((q, i) => {
-  let html = `<div class="question"><p><b>${q[0]}</b></p>`;
-  q[1].forEach(opt => {
-    html += `<label><input type="radio" name="q${i}" value="${opt[0]}"> ${opt}</label><br>`;
-  });
-  html += `</div>`;
-  form.innerHTML += html;
-});
-
-function checkResult() {
-  let score = 0;
-  questions.forEach((q, i) => {
-    let ans = document.querySelector(`input[name="q${i}"]:checked`);
-    if(ans && ans.value === q[2]) score++;
-  });
-  
-  let level = "";
-  if(score <= 10) level = "A1 - Beginner ເລີ່ມຕົ້ນ";
-  else if(score <= 20) level = "A2 - Elementary ພື້ນຖານ";
-  else if(score <= 30) level = "B1 - Intermediate ກາງ";
-  else if(score <= 40) level = "B2 - Upper Intermediate ກາງສູງ";
-  else level = "C1 - Advanced ຂັ້ນສູງ";
-  
-  document.getElementById("result").innerHTML = 
-  `ຄະແນນຂອງເຈົ້າ: ${score}/50 <br> ລະດັບ: ${level}`;
-}
-</script>
-</body>
-</html>
+["6. This is ___ book.", ["A. I", "B. me", "C. my", "D. mine"], "C"],
+["7. There ___ many people in the market.", ["A. is", "B. are", "C. am", "D. be"], "B"],
+["8. She is ___ than her sister.", ["A. tall", "B. taller", "C. tallest", "D. more tall"], "B"],
+["9. I ___ finished my homework.", ["A. already", "B. yet", "C. just", "D. still"], "A"],
+["10. We ___ to Vientiane next week.", ["A. go", "B. goes", "C. are going", "D. went"], "C"],
+["11. If I have money, I ___ a car.", ["A. buy", "B. will buy", "C. bought", "D. buying"], "B"],
+["12. He said that he ___ busy.", ["A. is", "B. was", "C. were", "D. be"], "B"],
+["13. The book ___ on the table.", ["A. put", "B. is put", "C. is putting", "D. was put"], "B"],
+["14. I haven't seen him ___ Monday.", ["A. since", "B. for", "C. at", "D. in"], "A"],
+["15. ___ of the students passed the exam.", ["A. All", "B. Every", "C. Each", "D. Both"], "A"],
+["16. She speaks English ___", ["A. good", "B. well", "C. better", "D. best"], "B"],
+["17. Let's go, ___?", ["A. do we", "B. don't we", "C. shall we", "D. will we"], "C"],
+["18. I used to ___ in Savannakhet.", ["A. live", "B. living", "C. lived", "D. lives"], "A"],
+["19. The man ___ is my teacher.", ["A. who", "B. which", "C. what", "D. where"], "A"],
+["20. It's time we ___ home.", ["A. go", "B. went", "C. gone", "D. going"], "B"],
+["21. 'Difficult' = ?", ["A. easy", "B. hard", "C. fast", "D. slow"], "B"],
+["22. She is very ___ and helps people.", ["A. selfish", "B. generous", "C. lazy", "D. angry"], "B"],
+["23. The company will ___ a new product.", ["A. buy", "B. sell", "C. launch", "D. stop"], "C"],
+["24. We need to ___ the problem.", ["A. solve", "B. make", "C. do", "D. take"], "A"],
+["25. He is ___ in music.", ["A. interested", "B. interesting", "C. interest", "D. interests"], "A"],
+["26. The meeting was ___ to next week.", ["A. cancelled", "B. postponed", "C. finished", "D. started"], "B"],
+["27. She gave a ___ speech.", ["A. bored", "B. boring", "C. bore", "D. boringly"], "B"],
+["28. Please ___ the form.", ["A. fill in", "B. fill up", "C. fill out", "D. fill on"], "C"],
+["29. He is responsible ___ this project.", ["A. for", "B. of", "C. with", "D. to"], "A"],
+["30. The weather is ___ today.", ["A. terrible", "B. terribly", "C. terrify", "D. terror"], "A"],
+["31. We must ___ our expenses.", ["A. reduce", "B. produce", "C. introduce", "D. product"], "A"],
+["32. She has a good ___ of English.", ["A. command", "B. order", "C. ask", "D. demand"], "A"],
+["33. The train ___ at 8 AM.", ["A. leaves", "B. leave", "C. left", "D. leaving"], "A"],
+["34. I agree ___ your idea.", ["A. with", "B. to", "C. on", "D. for"], "A"],
+["35. He is looking ___ a job.", ["A. for", "B. after", "C. at", "D. in"], "A"],
+["36. 'Despite the rain' means:", ["A. Because of rain", "B. Although it rained", "C. After rain", "D. Before rain"], "B"],
+["37. Synonym of 'achieve'", ["A. fail", "B. accomplish", "C. try", "D. start"], "B"],
+["38. 'The data suggests that...' This is:", ["A. Fact", "B. Opinion", "C. Evidence", "D. Question"], "C"],
+["39. Antonym of 'expand'", ["A. grow", "B. increase", "C. shrink", "D. build"], "C"],
+["40. 'By the time we arrived, they had left.' Tense
